@@ -1,0 +1,3 @@
+PROBLEM: h6: 10.88.0.5/24 is duplicated with h5.
+PROBLEM: h1-s9: s9 does not exist
+Fix the description and try again.
