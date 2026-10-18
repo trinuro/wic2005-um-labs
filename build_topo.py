@@ -74,7 +74,6 @@ def check(spec):
         if len(working_set_ipv4) == initial_len:
             # if working_set_ipv4 does not increase, set hit
             problems.append(f"{current_host}: {current_ip} is duplicated with {ipv4_mapping[current_ip][0]}.")
-            return problems # stop right away
 
         if current_ip not in ipv4_mapping:
             ipv4_mapping[current_ip] = list()
@@ -85,12 +84,23 @@ def check(spec):
 
         if len(working_set_ipv6) == initial_len:
             problems.append(f"{current_host}: {current_ipv6} is duplicated with {ipv6_mapping[current_ipv6][0]}.")
-            return problems # stop right away
 
         if current_ipv6 not in ipv6_mapping:
             ipv6_mapping[current_ipv6] = list()
         ipv6_mapping[current_ipv6].append(current_host)
-        
+    
+    # check links
+    for link in spec.get("links"):
+        source_node, destination_node = link[0], link[1]
+        legit_nodes = spec.get("switches").copy()
+        for host in spec.get("hosts"):
+            legit_nodes.append(host.get("name"))
+
+        if source_node not in legit_nodes:
+            problems.append(f"{source_node}-{destination_node}: {source_node} does not exist")
+        if destination_node not in legit_nodes:
+            problems.append(f"{source_node}-{destination_node}: {destination_node} does not exist")
+            
     return problems
 
 
@@ -98,6 +108,7 @@ def build(spec):
     """Turn the description into a Mininet network: switches, then hosts, then links."""
     net = Mininet(switch=LinuxBridge, controller=None, autoSetMacs=True)
     for name in spec["switches"]:
+        print(name)
         net.addSwitch(name)
     for host in spec["hosts"]:
         net.addHost(host["name"], ip=host["ip"])

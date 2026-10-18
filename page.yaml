@@ -1,0 +1,29 @@
+# page.yaml: the words on your page, kept as data like everything else.
+# make_page.py puts each answer under its question. A few sentences each, in your own words;
+# leave a blank line between paragraphs. Refer to YOUR network and YOUR evidence.
+# Never put your name or full student ID here: the page is public.
+
+repository: https://github.com/trinuro/wic2005-um-labs
+
+answers:
+  planes:
+    question: "Where are the data, control and management planes in your network?"
+    answer: "Data plane are the kernel bridges. Management plane is the mininet CLI. There is no specific control plane here, only the default Linux kernel's networking stack."
+  learning:
+    question: "How did your switches learn which port leads to each host? Use your MAC table evidence."
+    answer: "Switches learn this by reading the source MAC address of a frame. As evidence, a switch does not learn the MAC address before a ping while after a ping, the MAC address table shows that source MAC address has been binded to the port."
+  kind:
+    question: "Which of the four kinds of programmability is this assignment (a network described as data, then built and documented by scripts)? Why isn't it any of the other three?"
+    answer: "Automated configuration managementsource. It is not a progammable data plane because how the virtual switches understand packets does not change. It is not an externalized control plane because there is no central controller to control the virtual switches. It is not a programmtic device interface because we do not interact with the devices directly via APIs."
+  two_am:
+    question: "Week 1's 2 a.m. change on 40 switches: what would be different if those switches were described like your network?"
+    answer: "Changes is specified in the template and Python script. After that, the switches can be deleted and redeployed instantly."
+  model:
+    question: "What's the difference between your network's data model and its serialisation? Use YAML and JSON as the example."
+    answer: "A network data model contains the schema of the model. It is independent of its serialisation format. Indentation and new lines are important for YAML, while curly braces are important JSON. Despite the differences, important keys such as student_id_last4 and switches are present in both formats."
+  check:
+    question: "Why is it better to catch bad data in check() than with pingall? What did IPv6 notice about a duplicate address that IPv4 didn't?"
+    answer: "Catching bad data in check uses far less resources and time compared to pingall. It prevents wastage. IPv6 noticed the duplicated address due to duplicate address detection, a feature in IPv6."
+  git:
+    question: "What does your Git history give you that copying files into folders named topology-v2-final wouldn't?"
+    answer: "It shows when and who modified every line in the file. It is useful to attribute responsibility and remote collaboration."
