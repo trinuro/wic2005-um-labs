@@ -1,3 +1,4 @@
-PROBLEM: h6: 10.88.0.5/24 is duplicated with h5.
+PROBLEM: h2: 10.88.0.1/24 is duplicated with h1.
+PROBLEM: h2: fd00:4588::1/64 is duplicated with h1.
 PROBLEM: h1-s9: s9 does not exist
 Fix the description and try again.
