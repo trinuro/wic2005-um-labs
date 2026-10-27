@@ -1,0 +1,12 @@
+10.88.128.10 via 10.88.4.2 dev r1-eth1 src 10.88.4.1 uid 0 
+    cache 
+10.88.129.10 via 10.88.4.2 dev r1-eth1 src 10.88.4.1 uid 0 
+    cache 
+10.88.128.10 via 10.88.4.6 dev r2-eth2 src 10.88.4.5 uid 0 
+    cache 
+10.88.129.10 via 10.88.4.6 dev r2-eth2 src 10.88.4.5 uid 0 
+    cache 
+10.88.128.10 via 10.88.4.14 dev r3-eth2 src 10.88.4.13 uid 0 
+    cache 
+10.88.129.10 via 10.88.4.14 dev r3-eth2 src 10.88.4.13 uid 0 
+    cache 

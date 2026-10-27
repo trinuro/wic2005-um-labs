@@ -1,0 +1,5 @@
+PROBLEM: h2 to h1: r2 has no route to 10.88.1.10
+PROBLEM: h2 to h1: r2 -> r2
+PROBLEM: h3 to h1: r2 has no route to 10.88.1.10
+PROBLEM: h3 to h1: r2 -> r2
+Fix the routes and try again: nothing was configured.

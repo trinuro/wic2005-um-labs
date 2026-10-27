@@ -1,0 +1,19 @@
+# page3.yaml: the words on your Week 3 page. make_page3.py puts each answer under its question.
+# A few sentences each, in your own words, about YOUR network and YOUR evidence.
+# Leave a blank line between paragraphs. Never put your name or full student ID here.
+
+repository: https://github.com/trinuro/wic2005-um-labs
+
+answers:
+  design:
+    question: "Describe your design: why these routers, LANs and links, and how you chose the addresses."
+    answer: "The design consists of 4 routers, labelled R1 to R4. R1, R2 and R3 is connected to a single LAN, ie 10.88.1.0/24, 10.88.2.0/24, 10.88.3.0/24. R4 meanwhile is connected to 2 LANs, 10.88.128.0/24 and 10.88.129.0/24. These LANs are summarizable via 10.88.128.0/17. The routers are connected by 4 links, R1-R2, R2-R3, R1-R3 and R3-R4 which allows more than 1 path per router."
+  summary:
+    question: "Which route summarises several LANs? Which networks does it cover, why is it correct, and what else would it attract if you added a network inside its range?"
+    answer: "10.88.128.0/17 summarizes the LANs 10.88.128.0/24 and 10.88.129.0/24. It is correct because the first 17 bits of both network addresses fit 10.88.128.0. It can attract the network range 10.88.128.0 - 10.88.255.255"
+  failure:
+    question: "When you took a link down, what happened, and why couldn't your routes recover even though another path existed? What would have recovered?"
+    answer: "After the link went down, the R1 and host connected to R1 are unable to reach R3. It cannot use another path although it existed because the routes were static routers. The routes cannot recover because there is no function to automatically insert new paths to the same destination. We can use dynamic routing protocols to recover those routes."
+  control_plane:
+    question: "In your network, what was the control plane? Who worked out the routes, and what does that mean for a network of 40 routers?"
+    answer: "The control plane is the static routes. The administrator worked out the routes. This proves that it is infeasible for an administrator to configure static routes on 40 routers because it would have taken too long time."
