@@ -1,0 +1,22 @@
+# page6.yaml: the words on your Week 6 page. make_page6.py puts each answer under its question.
+# A few sentences each, in your own words, about YOUR overlay and YOUR evidence.
+# Leave a blank line between paragraphs. Don't put your name or your full student ID in this file.
+
+repository: https://github.com/trinuro/wic2005-um-labs
+
+answers:
+  design:
+    question: "Describe your design: hypervisors, tenants, VNIs and addresses. Which tenants overlap, and why did you place each VM where you did?"
+    answer: "There are 3 hypervisors (hv1, hv2, hv3), 2 tenants (red and blue) and 2 VNIs (1 for each tenant). Addresses 10.88.0.0/24 for the underlay network while 10.88.50.0/24 is assigned to the overlay network. Red tenant is available in all hypervisors while blue tenant is available in hv1 and hv3. Hence, red and blue tenants overlap. I place each VM in such a way to show that the VXLAN is working as expected."
+  isolation:
+    question: "Two of your VMs have the same IP address. Using your evidence, explain how a ping reaches the right one — and what would have to go wrong for one tenant to see another's traffic."
+    answer: "The evidence is in isolation.txt. The sender encapsulates the inner frame in a VXLAN header and outer frame. When the receiver receives the frame, it first checks the VNI of the VXLAN header. Then, it forwards it to the appropriate VXLAN bridge that matches the VNI. For it to the go wrong, the VNI could be misconfigured to be the wrong number causing it to be forwarded to the wrong bridge."
+  flood_learn:
+    question: "Using your evidence, explain what was flooded, to which hypervisors, and what each VTEP learned. With 50 hypervisors in one VNI, how many copies would one broadcast need — and how would EVPN change that?"
+    answer: "ARP packets were flooded to all the supervisors from red1 according to flood.txt. This allows all VTEPs to know that in order to reach 02:00:00:64:00:0a, their next hop is 10.88.0.1. If there are 50 hypervisors in one VNI, 50 copies of one broadcast is needed. EVPN changes that by using BGP to propragate routes. This reduces the number of packets in the network."
+  mtu:
+    question: "Compare your two MTU fixes using your measurements. Which would you choose for a data centre, what does each cost, and who has to change what?"
+    answer: "MTU_A reduces the MTU in the overlay while MTU_B increased the MTU in the underlay using jumbo frame. In a data center, MTU_B should be used because it is ensures that the VMs can use the normal MTU 1500 bytes without issue. In order to use jumbo frames, all the switches and end hosts have to be configured appropriately to allow jumbo frames. In order to ujse MTU_A, we would need to reduce the MTU in all end hosts."
+  p4:
+    question: "If your hypervisors' VTEPs were P4 switches running the lecture's vtep.p4, what would have to fill the vtep_encap table, and how? What would replace flood-and-learn?"
+    answer: "vtep_encap table could be populated by an SDN controller or a BGP EVPN. These technologies can insert a next hop for specific MAC address. Flood-and-learn can be replaced with EVPN that uses BGP to share routes."
