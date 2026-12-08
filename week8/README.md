@@ -12,4 +12,4 @@
 	1. It is a state as this information cannot be included before runtime. It is marked in YANG with `config false;`. The NMDA datastore used is operational.
 
 # AI Use
-Limited AI use. Mostly to search RFC and explain statements. Used Gemini
+Levels 2 Limited AI use. Mostly to search RFC and explain statements. Used Gemini
