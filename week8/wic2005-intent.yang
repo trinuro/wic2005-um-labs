@@ -1,0 +1,114 @@
+module wic2005-intent {
+	yang-version 1.1;
+	namespace "https://wic2005.intent";
+	prefix "w8";
+
+	import ietf-inet-types {
+		prefix "inet";
+		revision-date "2013-07-15";
+	}
+
+	revision 2026-12-08 {
+		description "Second Revision";
+	}
+
+	revision 2026-12-06 {
+		description "Initial Revision";
+	}
+
+	leaf student_id_last4 {
+		mandatory true;
+		type string;
+		description "Your last 4 digits in matric number";
+	}
+
+	/*typedef valid-ip-prefix {
+		type inet:ipv4-prefix{
+			pattern '10\.'
+		}
+	}*/
+
+	list vlans {
+		key id;
+		leaf id {
+			type uint16{
+				range 2..4094;
+			}
+		}
+		leaf name {
+			mandatory true;
+			type string{
+				length 1..32;
+				pattern "[a-zA-Z0-9-_]*";
+			}
+			description "Name of VLAN";
+		}
+		min-elements 6;
+	}
+
+	list acl {
+		key id;
+		unique description;
+		leaf id {
+			type uint16;
+		}
+		leaf action {
+			mandatory true;
+			type enumeration {
+				enum deny;
+				enum permit;
+			}
+		}
+		leaf src {
+			mandatory true;
+			type inet:ipv4-prefix;
+			must "substring(., 4, 2) = substring(/w8:student_id_last4, 3, 2)" {
+				error-message "Ensure that subnet is 10.NN.0.0 where NN is the last 2 digits of your matric number.";
+			}
+			must "number(substring-after(., '/') >= 16) and number(substring-after(., '/') <= 32)" {
+				error-message "Ensure that subnet prefix-length is between 16 and 32.";
+			}
+		}
+		leaf dst {
+			mandatory true;
+			type inet:ipv4-prefix;
+			must "substring(., 4, 2) = substring(/w8:student_id_last4, 3, 2)"{
+				error-message "Ensure that subnet is 10.NN.0.0 where NN is the last 2 digits of your matric number";
+			}
+		}
+		
+		leaf protocol {
+			type enumeration {
+				enum tcp;
+				enum udp;
+				enum icmp;
+				enum any;
+			}
+			default any;
+		}
+		leaf port {
+			when "../protocol = 'tcp' or ../protocol = 'udp'";
+			mandatory true;
+			type inet:port-number;
+		}
+		leaf description {
+			mandatory true;
+			type string;
+		}
+		must "../acl[action = 'permit']"{ // use .. to see the overall picture
+			error-message "There must be at least one permit entry in ACL.";
+		}// add more
+		must "../acl[action = 'deny']"{ // use .. to see the overall picture
+			error-message "There must be at least one deny entry in ACL.";
+		}
+		must "../acl/port"{ // use .. to see the overall picture
+			error-message "There must be at least one port entry in ACL.";
+		}
+		
+		leaf log {
+			type string;
+		}
+
+		min-elements 4;
+	}
+}

@@ -1,0 +1,5 @@
+root@6371a17822e2:/lab# pyang -P $M/ietf --check-update-from old/wic2005-intent.yang wic2005-intent.yang && echo COMPATIBLE
+COMPATIBLE
+root@6371a17822e2:/lab# pyang -P $M/ietf --check-update-from old/wic2005-intent.yang scratch/wic2005-intent.yang && echo COMPATIBLE
+scratch/wic2005-intent.yang:108: error: the mandatory node log is illegally added
+

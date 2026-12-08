@@ -1,0 +1,18 @@
+logged in as netops
+VLAN 1 already exist. Name is default
+VLAN 10 already exist. Name is users
+VLAN 20 already exist. Name is servers
+VLAN 30 already exist. Name is guests
+VLAN 40 already exist. Name is management
+VLAN 99 already exist. Name is reserved
+ACL 1 matches! Description is guests-no-ssh
+ACL 2 matches! Description is users-to-servers-https
+ACL 3 matches! Description is users-no-management
+ACL 4 matches! Description is users-no-csuite
+VLANs to be renamed:  []
+VLANs to be removed:  []
+Missing VLANs:  []
+ACLs to be modified:  []
+ACLs to be removed:  []
+Missing ACLs:  []
+Congrats! Current network is consistent with desired configuration

@@ -1,0 +1,63 @@
+module example-wifi {
+	yang-version 1.1;
+	namespace "urn:example:wifi";
+	prefix "vrf";
+
+	import example-vlans{
+		prefix "vl";
+	}
+	
+	revision 2026-12-01 {
+		description "Initial Revision";
+	}
+
+	// A container holding a list of networks, keyed by ssid
+	container wifi {
+		list network {
+			key ssid;
+			leaf ssid { // Text, 1 to 32 characters
+				type string{
+					length "1..32";
+				}
+				description "SSID Name";
+			}
+			leaf vlan { // Required. Must be the id of a VLAN that exists in example-vlans
+				type leafref {path "/vl:vlans/vl:vlan/vl:id";}
+				mandatory true;
+			}
+			leaf security {
+				type enumeration{
+					enum open;
+					enum wpa2-personal;
+					enum wpa3-personal;
+				}
+				default wpa3-personal;
+			}
+			leaf passphrase { // Text, 1 to 32 characters
+				type string{
+					length "8..63";
+				}
+				description "SSID Name";
+				mandatory true;
+				when "../security != 'open'";
+			}
+			leaf-list bands{
+				type enumeration{
+					enum 2.4;
+					enum 5;
+					enum 6;
+				}
+				min-elements 1;
+				max-elements 3;
+			}
+			leaf hidden{
+				type boolean;
+				default "true";
+			}
+			leaf clients {
+				config false;
+				type uint32;
+			}
+		}	
+	}
+}

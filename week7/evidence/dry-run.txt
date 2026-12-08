@@ -1,0 +1,17 @@
+logged in as netops
+VLAN 1 already exist. Name is default
+VLAN 10 already exist. Name is users
+VLAN 20 already exist. Name is servers
+VLAN 99 already exist. Name must be changed from old-guest to reserved
+VLAN 30 is missing from current network.
+VLAN 40 is missing from current network.
+ACL guests-no-ssh is missing
+ACL users-to-servers-https is missing
+ACL users-no-management is missing
+ACL users-no-csuite is missing
+VLANs to be renamed:  [(99, 'old-guest', 'reserved')]
+VLANs to be removed:  []
+Missing VLANs:  [(30, 'guests'), (40, 'management')]
+ACLs to be modified:  []
+ACLs to be removed:  []
+Missing ACLs:  [('deny', '10.88.30.0/24', '10.88.20.0/24', 'tcp', 22, 'guests-no-ssh'), ('permit', '10.88.10.0/24', '10.88.20.0/24', 'tcp', 443, 'users-to-servers-https'), ('deny', '10.88.10.0/24', '10.88.40.0/24', 'any', None, 'users-no-management'), ('deny', '10.88.10.0/24', '10.88.50.0/24', 'any', None, 'users-no-csuite')]

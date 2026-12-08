@@ -1,0 +1,10 @@
+ok    bad-icmp-port.yaml                            When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-insuf-acl.yaml                            Too few "acl" instances. (/wic2005-intent:acl[id='3'])
+ok    bad-invalid-address-2.yaml                    Ensure that subnet prefix-length is between 16 and 32. (/wic2005-intent:acl[id='1']/src)
+ok    bad-invalid-address.yaml                      Ensure that subnet is 10.NN.0.0 where NN is the last 2 digits of your matric number. (/wic
+ok    bad-no-desc.yaml                              Mandatory node "description" instance does not exist. (/wic2005-intent:acl[id='3'])
+ok    bad-no-permit.yaml                            There must be at least one permit entry in ACL. (/wic2005-intent:acl[id='1'])
+ok    bad-vid.yaml                                  Unsatisfied range - value "1" is out of the allowed range. (/wic2005-intent:vlans/id) (lin
+ok    bad-vlan-name.yaml                            Unsatisfied pattern - "default!" does not conform to "[a-zA-Z0-9-_]*". (/wic2005-intent:vl
+ok    good.yaml                                     
+All tests behaved as expected.

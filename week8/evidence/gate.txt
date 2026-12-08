@@ -1,0 +1,4 @@
+root@6371a17822e2:/lab# python3 sync.py --dry-run tests/bad-invalid-address.yaml
+Config file does not follow schema: libyang err : Ensure that subnet is 10.NN.0.0 where NN is the last 2 digits of your matric number. (/wic2005-intent:acl[id='1']/src)
+root@6371a17822e2:/lab# env -u LAB_USERNAME -u LAB_PASSWORD python3 sync.py --dry-run tests/bad-invalid-address.yaml 
+Config file does not follow schema: libyang err : Ensure that subnet is 10.NN.0.0 where NN is the last 2 digits of your matric number. (/wic2005-intent:acl[id='1']/src)
